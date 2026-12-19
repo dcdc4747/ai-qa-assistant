@@ -1,0 +1,29 @@
+# 自研薄层（前端 + 后端）的一键部署。
+# 底座 FastGPT 独立部署于 base-stacks/fastgpt-run/docker-compose.yml（官方脚本生成，不混入本文件）。
+# 使用：cd deploy && cp .env.example .env（填入真实密钥）&& docker compose up -d --build
+name: kb-qa-thin-layer
+services:
+  backend:
+    build: ../backend
+    container_name: kb-backend
+    restart: unless-stopped
+    env_file: ./.env
+    environment:
+      DATA_DIR: /data
+      # 容器内访问宿主机上的 FastGPT 底座（Windows/Mac Docker Desktop）
+      RAG_URL: http://host.docker.internal:3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/data
+    ports:
+      - "8001:8000"
+
+  frontend:
+    build: ../frontend
+    container_name: kb-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"

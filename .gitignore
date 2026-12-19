@@ -1,0 +1,113 @@
+# ============================================================
+# 密钥与本地配置（严禁提交）
+# ============================================================
+.env
+.env.*
+!.env.example
+deploy/.env
+backend/.env
+frontend/.env
+frontend/.env.*
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+secrets.*
+credentials/
+credentials.*
+
+# ============================================================
+# 运行数据 / 数据库 / 备份（含客户材料与测试数据）
+# ============================================================
+data/
+deploy/data/
+deploy/data_*/
+deploy/data_bigkb_*/
+deploy/data_opt_*/
+backend/data/
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite
+**/*.sqlite3
+evaluation/backups/
+evaluation/bigkb_work/
+evaluation/results/
+evaluation/samples/
+evaluation/customer_samples/
+evaluation/c_data/
+evaluation/c_samples/
+evaluation/doc_convert_data/
+evaluation/b_variants/
+evaluation/_lo_test/
+evaluation/*.json
+evaluation/*.csv
+evidence/
+logs/
+*.log
+*.jsonl
+*.tmp
+
+# ============================================================
+# 客户语料 / 文档 / 媒体文件（不入库）
+# ============================================================
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.csv
+*.zip
+*.rar
+*.7z
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+*.tif
+*.tiff
+*.mp4
+*.mov
+*.avi
+
+# ============================================================
+# 第三方底座 / 本地环境 / 依赖 / 构建产物
+# ============================================================
+base-stacks/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+backend/.venv/
+backend/.venv-paddle/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# ============================================================
+# 工具/会话本地状态
+# ============================================================
+.workbuddy/
+.workbuddy-ai/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
